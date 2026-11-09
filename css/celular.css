@@ -1,0 +1,94 @@
+/* =========================================================
+   ÆTHER — Ajustes SÓ para celular (telas de até 768 px)
+   Nada aqui vale para o computador.
+   ========================================================= */
+
+/* A foto de celular fica dentro de <picture>; ocupa o slide inteiro (no computador o resultado é idêntico) */
+.slide picture { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 768px) {
+
+  /* ── 1. Desempenho: tira os efeitos que mais pesam no celular ── */
+
+  /* Manchas de luz desfocadas e animadas no fundo (o efeito mais pesado) */
+  .blobs { display: none !important; }
+
+  /* Vidro desfocado (backdrop-filter): troca por fundos sólidos com o mesmo tom */
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glass { background: rgba(26, 26, 28, 0.82); }
+  .header::before { background: rgba(11, 11, 12, 0.94); box-shadow: none; }
+  .menu-mobile { background: rgba(11, 11, 12, 0.97); }
+  .busca { background: rgba(11, 11, 12, 0.97); }
+  .painel { background: rgba(17, 17, 19, 0.98); }
+  .fundo-painel { background: rgba(0, 0, 0, 0.6); }
+  .ct__fundo { background: rgba(5, 5, 6, 0.85); }
+  .lg-banner { background: rgba(22, 21, 20, 0.98); }
+
+  /* Zoom lento das fotos da capa (Ken Burns) */
+  .slide img,
+  .slide.ativo img,
+  .slide.saindo img { animation: none !important; transform: none !important; will-change: auto; }
+
+  /* Reflexo que passa nos botões (só existe com mouse) */
+  .glass--interativo::before { display: none; }
+
+  /* ── 2. Fotos da capa: versões em pé, centralizadas e retas ── */
+  .hero .slide img { object-position: 50% 50% !important; }
+  .look__img { object-position: 50% 30% !important; }
+
+  /* ── 3. Ícone de login (pessoa) aparece no celular ── */
+  .icone-btn--conta { display: inline-grid !important; }
+
+  /* ── 4. "Olá, Nome": não cabe na barra, então fica logo abaixo dela, à direita ── */
+  .header .ct-saudacao:not([hidden]) {
+    display: inline-flex;
+    position: absolute;
+    top: calc(100% - 4px);
+    right: 6px;
+    margin: 0;
+    padding: 4px 6px;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.25s ease;
+  }
+  /* Some ao rolar a página, para não ficar por cima do conteúdo */
+  .header.rolado .ct-saudacao:not([hidden]) { opacity: 0; pointer-events: none; }
+
+  /* ── 5. Cards de produto (2 por linha no celular) ── */
+
+  /* Botão "Comprar" do card (visual em css/style.css): um pouco menor no celular */
+  .produto .js-add { min-height: 46px; padding: 0 14px; gap: 8px; font-size: 0.72rem; letter-spacing: 0.24em; }
+  .produto .js-add .js-add__texto { margin-right: -0.24em; }
+  .produto .js-add .lucide,
+  .produto .js-add [data-lucide] { width: 15px; height: 15px; }
+  .produto .js-add:hover { transform: none; filter: none; }
+
+  /* Tamanhos em grade: colunas iguais e alinhadas, sem sobrar nem vazar */
+  .produto .tamanhos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 6px;
+  }
+  .produto .tamanhos .tam { width: 100%; min-width: 0; padding: 0 2px; }
+  .produto .tamanhos .tam-unico { grid-column: 1 / -1; justify-content: center; }
+}
+
+/* Celulares pequenos: logo um pouco menor para caber os 5 ícones */
+@media (max-width: 380px) {
+  .header__logo { width: 112px; }
+  .header__acoes .icone-btn { width: 38px; height: 38px; }
+  /* Cards bem estreitos: "Comprar" com um pouco menos de espaço entre as letras */
+  .produto .js-add { padding: 0 8px; gap: 6px; letter-spacing: 0.18em; }
+  .produto .js-add .js-add__texto { margin-right: -0.18em; }
+  /* Tamanhos: 3 colunas mesmo em telas pequenas */
+  .produto .tamanhos { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
+}
+
+/* Celulares bem pequenos (até 340 px): sem espaço para o ícone, fica só "COMPRAR" */
+@media (max-width: 340px) {
+  .produto .js-add .lucide,
+  .produto .js-add [data-lucide] { display: none; }
+}

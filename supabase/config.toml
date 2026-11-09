@@ -1,0 +1,11 @@
+# Configuração das funções da ÆTHER para o Supabase CLI.
+# Troque pelo ID do seu projeto (aparece no endereço: https://<ID>.supabase.co).
+project_id = "seu-projeto"
+
+[functions.boas-vindas]
+# O próprio código confere quem está logado
+verify_jwt = false
+
+[functions.aniversarios]
+# Protegida pela chave CRON_SECRET (só o agendamento diário consegue chamar)
+verify_jwt = false

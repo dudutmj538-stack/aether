@@ -1,0 +1,753 @@
+/* =========================================================
+   ÆTHER — Página de finalizar compra
+   Mesma identidade do site: fundo escuro, vidro e detalhes dourados.
+   ========================================================= */
+
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #121213;
+  --texto: #f3efe7;
+  --texto-2: rgba(243, 239, 231, 0.62);
+  --texto-3: rgba(243, 239, 231, 0.42);
+  --ouro: #c9a96e;
+  --ouro-suave: rgba(201, 169, 110, 0.14);
+  --verde: #7fbf8e;
+  --erro: #e58a7a;
+  --linha: rgba(243, 239, 231, 0.1);
+  --vidro: rgba(255, 255, 255, 0.045);
+  --vidro-2: rgba(255, 255, 255, 0.08);
+  --borda: rgba(255, 255, 255, 0.12);
+  --borda-forte: rgba(243, 239, 231, 0.32);
+  --raio: 22px;
+  --raio-sm: 14px;
+  --raio-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-titulo: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.lucide { width: 18px; height: 18px; stroke-width: 1.6; flex-shrink: 0; }
+
+/* Luz quente desfocada ao fundo */
+.ck-luz { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ck-luz span {
+  position: absolute;
+  width: 46vw; height: 46vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.22;
+}
+.ck-luz span:first-child { top: -18vw; right: -10vw; background: #6b4a2a; }
+.ck-luz span:last-child { bottom: -22vw; left: -14vw; background: #3a2c22; opacity: 0.3; }
+
+.ck-container { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto; }
+
+/* Cartão escuro (sem desfoque de fundo: mantém fotos e textos nítidos) */
+.ck-cartao {
+  background: linear-gradient(180deg, rgba(30, 28, 27, 0.92), rgba(20, 19, 19, 0.92));
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ─────────── Topo ─────────── */
+.ck-topo {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(11, 11, 12, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--linha);
+}
+.ck-topo__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: 76px;
+}
+.ck-logo { display: block; width: 118px; }
+.ck-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ck-logo__arco { fill: none; stroke: var(--ouro); stroke-width: 2.4; stroke-linecap: round; opacity: 0.85; }
+.ck-logo__texto { fill: var(--texto); font-family: var(--fonte-titulo); font-size: 40px; font-weight: 500; letter-spacing: 0.22em; }
+
+/* Etapas: numeral romano em serifa + nome em caixa alta, linha dourada fina entre elas */
+.ck-etapas {
+  display: flex; justify-content: center; align-items: center;
+  margin: 0; padding: 0; list-style: none;
+}
+.ck-etapas li { display: flex; align-items: center; }
+.ck-etapas li + li::before {
+  content: '';
+  width: clamp(18px, 2.4vw, 36px); height: 1px;
+  margin: 0 clamp(10px, 1.2vw, 16px);
+  background: linear-gradient(90deg, transparent, rgba(243, 239, 231, 0.18), transparent);
+}
+.ck-etapas li.feita + li::before,
+.ck-etapas li.atual::before { background: linear-gradient(90deg, rgba(201, 169, 110, 0.15), rgba(201, 169, 110, 0.7), rgba(201, 169, 110, 0.15)); }
+.ck-etapa {
+  position: relative;
+  display: inline-flex; align-items: baseline; gap: 9px;
+  padding: 8px 0;
+  border: 0; background: none;
+  color: var(--texto-3);
+  text-decoration: none;
+  cursor: default;
+}
+.ck-etapa__nome {
+  white-space: nowrap;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  line-height: 1;
+  transition: color 0.4s var(--ease);
+}
+.ck-etapas .feita .ck-etapa { color: rgba(201, 169, 110, 0.85); cursor: pointer; }
+.ck-etapas .feita .ck-etapa:hover { color: var(--ouro); }
+.ck-etapas .atual .ck-etapa { color: var(--texto); }
+.ck-etapas .atual .ck-etapa::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+}
+.ck-etapa:focus-visible { outline: 1px solid var(--ouro); outline-offset: 4px; border-radius: 4px; }
+
+.ck-seguro { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.78rem; color: var(--texto-2); }
+.ck-seguro .lucide { color: var(--ouro); width: 16px; height: 16px; }
+
+/* ─────────── Grade principal ─────────── */
+.ck-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 36px;
+  align-items: start;
+  padding: 40px 0 64px;
+}
+
+.ck-voltar {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; color: var(--texto-2); text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.ck-voltar:hover { color: var(--texto); }
+.ck-voltar .lucide { width: 16px; height: 16px; }
+
+.ck-titulo {
+  margin: 10px 0 26px;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ck-fluxo { min-width: 0; }
+.ck-form { display: grid; gap: 18px; min-width: 0; }
+
+.ck-bloco { padding: 30px 30px 32px; animation: ck-entrar 0.6s var(--ease) both; }
+@keyframes ck-entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ck-bloco__titulo {
+  margin: 0 0 20px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem; font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.ck-bloco__sub { margin: -10px 0 20px; font-size: 0.86rem; color: var(--texto-2); }
+.ck-divisor { height: 1px; margin: 30px 0 26px; background: linear-gradient(90deg, transparent, var(--linha) 15%, var(--linha) 85%, transparent); }
+.ck-btn--avancar { width: 100%; min-height: 58px; margin-top: 28px; }
+.ck-btn--avancar .lucide { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.ck-btn--avancar:hover .lucide { transform: translateX(3px); }
+
+/* Etapas já preenchidas */
+.ck-feitas {
+  margin-bottom: 18px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: rgba(20, 19, 19, 0.7);
+  overflow: hidden;
+}
+.ck-feita {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center; gap: 16px;
+  padding: 16px 22px;
+  font-size: 0.86rem;
+}
+.ck-feita + .ck-feita { border-top: 1px solid var(--linha); }
+.ck-feita__rotulo { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-3); }
+.ck-feita__valor { color: var(--texto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-feita__alterar {
+  border: 0; background: none; padding: 4px 0;
+  color: var(--ouro); font-size: 0.78rem; letter-spacing: 0.04em;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(201, 169, 110, 0.4);
+  cursor: pointer;
+}
+.ck-feita__alterar:hover { text-decoration-color: var(--ouro); }
+
+/* ─────────── Campos com rótulo flutuante ─────────── */
+.ck-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ck-campo { position: relative; min-width: 0; }
+.ck-campo--cheio { grid-column: 1 / -1; }
+
+.ck-campo input,
+.ck-campo select {
+  width: 100%;
+  height: 56px;
+  padding: 22px 16px 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  outline: none;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ck-campo select { cursor: pointer; padding-right: 42px; }
+.ck-campo select option { background: #18181a; color: var(--texto); }
+.ck-campo input:hover,
+.ck-campo select:hover { border-color: var(--borda-forte); }
+.ck-campo input:focus,
+.ck-campo select:focus {
+  border-color: rgba(201, 169, 110, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.12);
+}
+.ck-campo label {
+  position: absolute; left: 17px; top: 18px;
+  font-size: 0.92rem; color: var(--texto-3);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+}
+.ck-campo input:focus + label,
+.ck-campo input:not(:placeholder-shown) + label,
+.ck-campo select:focus + label,
+.ck-campo select.preenchido + label {
+  transform: translateY(-10px) scale(0.76);
+  color: var(--texto-2);
+}
+.ck-select-seta {
+  position: absolute; right: 16px; top: 19px;
+  color: var(--texto-3); pointer-events: none;
+}
+.ck-campo.invalido input,
+.ck-campo.invalido select { border-color: var(--erro); }
+.ck-erro { display: block; min-height: 0; margin-top: 6px; font-size: 0.74rem; color: var(--erro); }
+.ck-erro:empty { display: none; }
+.ck-ajuda { display: block; margin-top: 6px; font-size: 0.74rem; color: var(--texto-3); }
+.ck-ajuda.ok { color: var(--verde); }
+.ck-campo--link { display: flex; align-items: center; }
+.ck-campo--link a { font-size: 0.8rem; color: var(--texto-2); text-underline-offset: 3px; }
+.ck-campo--link a:hover { color: var(--ouro); }
+
+/* Caixa de seleção */
+.ck-check {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.86rem; color: var(--texto-2);
+  cursor: pointer;
+}
+.ck-check input { position: absolute; opacity: 0; pointer-events: none; }
+.ck-check__caixa {
+  display: grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 1px solid var(--borda-forte);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.ck-check__caixa .lucide { width: 14px; height: 14px; stroke-width: 2.4; opacity: 0; color: var(--bg); }
+.ck-check input:checked + .ck-check__caixa { background: var(--texto); border-color: var(--texto); }
+.ck-check input:checked + .ck-check__caixa .lucide { opacity: 1; }
+.ck-check input:focus-visible + .ck-check__caixa { box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.2); }
+
+/* ─────────── Opções de frete ─────────── */
+.ck-opcoes { display: grid; gap: 10px; }
+.ck-opcao {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.ck-opcao:hover { border-color: var(--borda-forte); }
+.ck-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.ck-opcao__radio {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1px solid var(--borda-forte);
+  display: grid; place-items: center;
+}
+.ck-opcao__radio::after {
+  content: ''; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--texto); transform: scale(0);
+  transition: transform 0.3s var(--ease);
+}
+.ck-opcao.ativa { border-color: rgba(201, 169, 110, 0.65); background: var(--ouro-suave); }
+.ck-opcao.ativa .ck-opcao__radio { border-color: var(--texto); }
+.ck-opcao.ativa .ck-opcao__radio::after { transform: scale(1); }
+.ck-opcao:focus-within { box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15); }
+.ck-opcao strong { display: block; font-weight: 500; }
+.ck-opcao small { color: var(--texto-2); font-size: 0.8rem; }
+.ck-opcao__preco { font-weight: 500; white-space: nowrap; }
+.ck-opcao__preco.gratis { color: var(--verde); }
+
+/* ─────────── Pagamento ─────────── */
+.ck-metodos {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  padding: 6px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pill);
+}
+.ck-metodo {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px;
+  border: 0; border-radius: var(--raio-pill);
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 0.86rem; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.ck-metodo em {
+  font-style: normal; font-size: 0.68rem; font-weight: 600;
+  padding: 2px 7px; border-radius: var(--raio-pill);
+  background: rgba(127, 191, 142, 0.16); color: var(--verde);
+}
+.ck-metodo:hover { color: var(--texto); }
+.ck-metodo.ativo { background: var(--texto); color: var(--bg); }
+.ck-metodo.ativo em { background: rgba(11, 11, 12, 0.12); color: #2f6b3e; }
+.ck-metodo:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+
+/* Cartão de crédito em pré-visualização */
+.ck-cartao-visual {
+  position: relative;
+  aspect-ratio: 1.586;
+  max-width: 340px;
+  margin: 0 auto 22px;
+  padding: 22px 24px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(201, 169, 110, 0.35), transparent 55%),
+    linear-gradient(135deg, #2a2420 0%, #141212 60%, #0e0d0d 100%);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.ck-cartao-visual::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 45%, transparent 60%);
+}
+.ck-cartao-visual__topo { display: flex; justify-content: space-between; align-items: center; }
+.ck-chip {
+  width: 40px; height: 30px; border-radius: 6px;
+  background: linear-gradient(135deg, #d8bf8a, #a88a54);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.ck-bandeira { font-family: var(--fonte-titulo); font-size: 1.15rem; letter-spacing: 0.18em; color: var(--ouro); }
+.ck-cartao-visual__numero {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.ck-cartao-visual__base {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-2);
+}
+.ck-cartao-visual__base span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ck-info {
+  display: flex; gap: 14px;
+  padding: 18px;
+  border-radius: var(--raio-sm);
+  background: var(--ouro-suave);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+}
+.ck-info .lucide { color: var(--ouro); margin-top: 2px; }
+.ck-info strong { font-weight: 500; }
+.ck-info p { margin: 4px 0 0; font-size: 0.86rem; color: var(--texto-2); }
+
+/* ─────────── Botões ─────────── */
+.ck-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-pill);
+  background: var(--vidro);
+  color: var(--texto);
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.ck-btn:hover { background: var(--vidro-2); border-color: var(--texto); }
+.ck-btn:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.ck-btn--forte {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--bg);
+}
+.ck-btn--forte:hover { background: #fff; box-shadow: 0 12px 30px rgba(243, 239, 231, 0.18); transform: translateY(-1px); }
+.ck-btn--finalizar { min-height: 60px; width: 100%; font-size: 0.86rem; }
+.ck-btn--finalizar .lucide { width: 16px; height: 16px; }
+.ck-btn[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+
+.ck-selos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
+  margin: 22px 0 0; padding: 0; list-style: none;
+  font-size: 0.76rem; color: var(--texto-3);
+}
+.ck-selos li { display: flex; align-items: center; gap: 7px; }
+.ck-selos .lucide { width: 15px; height: 15px; color: var(--ouro); }
+
+/* ─────────── Resumo ─────────── */
+.ck-resumo {
+  position: sticky; top: 100px;
+  padding: 26px;
+}
+.ck-resumo__titulo {
+  margin: 0 0 18px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem; font-weight: 500;
+}
+.ck-resumo__titulo span { color: var(--texto-3); font-size: 1.1rem; }
+
+.ck-itens {
+  display: grid; gap: 16px;
+  margin: 0 0 22px; padding: 10px 10px 2px 0; list-style: none;
+  max-height: 380px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+.ck-item { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.ck-item__foto {
+  position: relative;
+  width: 78px; height: 98px;
+  border-radius: 14px;
+  background: #ececee;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.ck-item__foto img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 14px;
+}
+/* Quantidade: selo escuro com borda dourada e número em serifa */
+.ck-item__qtd {
+  position: absolute; top: -8px; right: -8px;
+  min-width: 24px; height: 24px; padding: 0 7px;
+  display: grid; place-items: center;
+  border-radius: var(--raio-pill);
+  background: #141312;
+  border: 1px solid rgba(201, 169, 110, 0.75);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: 0.92rem; font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.ck-item__nome { margin: 0; font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
+.ck-item__meta { margin: 4px 0 0; font-size: 0.74rem; letter-spacing: 0.02em; color: var(--texto-3); }
+.ck-item__preco { font-size: 0.9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.ck-cupom { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.ck-cupom .ck-btn { min-height: 56px; border-radius: var(--raio-sm); }
+.ck-cupom__msg { min-height: 1.2em; margin: 8px 0 0; font-size: 0.76rem; color: var(--texto-3); }
+.ck-cupom__msg.ok { color: var(--verde); }
+.ck-cupom__msg.erro { color: var(--erro); }
+
+.ck-totais { margin: 14px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); display: grid; gap: 10px; }
+.ck-totais div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+.ck-totais dt { color: var(--texto-2); }
+.ck-totais dd { margin: 0; }
+.ck-desconto dd { color: var(--verde); }
+.ck-totais dd.ck-pendente { color: var(--texto-3); font-size: 0.8rem; }
+.ck-totais__total { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--linha); align-items: baseline; }
+.ck-totais__total dt { color: var(--texto); font-size: 1rem; }
+/* Total: números alinhados (sem os algarismos "caídos" da fonte serifada) */
+.ck-totais__total dd {
+  font-family: var(--fonte);
+  font-size: 1.7rem; font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--texto);
+}
+.ck-parcelamento { margin: 8px 0 0; text-align: right; font-size: 0.78rem; color: var(--texto-3); }
+
+.ck-resumo-toggle { display: none; }
+
+/* ─────────── Carrinho vazio e sucesso ─────────── */
+.ck-vazio, .ck-sucesso { padding: 64px 0 80px; }
+.ck-vazio__caixa, .ck-sucesso__caixa {
+  max-width: 620px; margin: 0 auto;
+  padding: clamp(32px, 6vw, 56px);
+  text-align: center;
+}
+.ck-vazio__caixa > .lucide { width: 40px; height: 40px; color: var(--ouro); margin: 0 auto 12px; }
+.ck-vazio__caixa h1, .ck-sucesso__caixa h1 {
+  margin: 0 0 10px;
+  font-family: var(--fonte-titulo); font-weight: 500;
+  font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05;
+}
+.ck-vazio__caixa p { color: var(--texto-2); margin: 0 0 26px; }
+
+.ck-sucesso__icone {
+  display: grid; place-items: center;
+  width: 78px; height: 78px; margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--ouro-suave);
+  border: 1px solid rgba(201, 169, 110, 0.55);
+  animation: ck-surgir 0.8s var(--ease) both;
+}
+.ck-sucesso__icone .lucide { width: 34px; height: 34px; color: var(--ouro); stroke-width: 2; }
+@keyframes ck-surgir { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ck-sucesso__eyebrow { margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ouro); }
+.ck-sucesso__texto { margin: 0 auto 26px; max-width: 460px; color: var(--texto-2); }
+.ck-sucesso__resumo {
+  display: grid; gap: 12px;
+  margin: 0 0 28px; padding: 20px;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--linha);
+  background: rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+.ck-sucesso__resumo div { display: flex; justify-content: space-between; gap: 16px; font-size: 0.88rem; }
+.ck-sucesso__resumo span { color: var(--texto-3); }
+.ck-sucesso__resumo strong { font-weight: 500; text-align: right; }
+
+.ck-pix { margin: 0 0 24px; text-align: left; }
+.ck-pix p { margin: 0 0 10px; font-size: 0.86rem; color: var(--texto-2); }
+.ck-pix__codigo { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
+.ck-pix__codigo code {
+  display: block; padding: 14px 16px;
+  border-radius: var(--raio-sm);
+  border: 1px dashed rgba(201, 169, 110, 0.45);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.72rem; color: var(--texto-2);
+  word-break: break-all; line-height: 1.4;
+}
+.ck-pix__codigo .ck-btn { border-radius: var(--raio-sm); }
+
+/* Pix de verdade: QR Code, situação do pagamento e validade */
+.ck-pix__qr {
+  display: block; width: 200px; height: 200px; margin: 4px auto 18px;
+  padding: 10px; border-radius: var(--raio-sm); background: #fff;
+}
+.ck-pix__status {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 0 18px !important; padding: 12px 16px;
+  border-radius: var(--raio-sm); border: 1px solid var(--linha);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem !important; color: var(--texto) !important; text-align: center;
+}
+.ck-pix__status .lucide { width: 18px; height: 18px; flex-shrink: 0; }
+.ck-pix__status--pago { border-color: rgba(122, 196, 140, 0.5); background: rgba(122, 196, 140, 0.1); color: #a9dcb5 !important; }
+.ck-pix__status--vencido { border-color: rgba(231, 163, 154, 0.45); color: var(--erro) !important; }
+.ck-pix__pulso { width: 9px; height: 9px; border-radius: 50%; background: var(--ouro); animation: ck-pulso 1.4s ease-in-out infinite; flex-shrink: 0; }
+@keyframes ck-pulso { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+.ck-pix__validade { margin: 10px 0 0 !important; font-size: 0.78rem !important; color: var(--texto-3) !important; }
+/* QR Code clicável para ampliar */
+.ck-pix__qr-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  margin: 4px auto 18px; padding: 0; border: 0; background: none; cursor: zoom-in; color: var(--texto-2);
+}
+.ck-pix__qr-btn[hidden] { display: none; }
+.ck-pix__qr-btn .ck-pix__qr { margin: 0; }
+.ck-pix__ampliar { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; letter-spacing: 0.04em; }
+.ck-pix__ampliar .lucide { width: 14px; height: 14px; }
+.ck-pix__qr-btn:hover .ck-pix__ampliar, .ck-pix__qr-btn:focus-visible .ck-pix__ampliar { color: var(--ouro); }
+.ck-pix__qr-btn:focus-visible { outline: 2px solid var(--ouro); outline-offset: 4px; border-radius: var(--raio-sm); }
+
+/* Janela com o QR Code grande */
+.ck-qr-zoom {
+  position: fixed; inset: 0; z-index: 900;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(5, 5, 6, 0.96);
+}
+.ck-qr-zoom[hidden] { display: none; }
+.ck-qr-zoom__caixa { display: grid; justify-items: center; gap: 16px; width: min(440px, 100%); text-align: center; }
+.ck-qr-zoom__caixa img {
+  display: block; width: min(420px, 86vw, 70vh); height: auto; aspect-ratio: 1;
+  padding: 14px; border-radius: var(--raio-sm); background: #fff;
+}
+.ck-qr-zoom__caixa p { margin: 0; font-size: 0.9rem; color: var(--texto-2); }
+.ck-qr-zoom__caixa .ck-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 160px; }
+body.ck-sem-rolagem { overflow: hidden; }
+
+/* Pedido confirmado (depois que o Pix é pago) */
+.ck-confirmado {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 24px; padding: 16px 18px;
+  border-radius: var(--raio-sm);
+  border: 1px solid rgba(122, 196, 140, 0.5); background: rgba(122, 196, 140, 0.1);
+  text-align: left;
+}
+.ck-confirmado[hidden] { display: none; }
+.ck-confirmado > .lucide { width: 28px; height: 28px; color: #a9dcb5; flex-shrink: 0; }
+.ck-confirmado strong { display: block; font-weight: 500; color: #c9ecd1; }
+.ck-confirmado span { display: block; margin-top: 2px; font-size: 0.84rem; color: var(--texto-2); }
+
+/* Texto extra que só aparece no celular */
+.ck-so-cel { display: none; }
+#ck-copiar.copiado { border-color: rgba(122, 196, 140, 0.6); color: #c9ecd1; }
+
+.ck-pix-erro { margin: 0 0 12px; text-align: center; }
+.ck-pix-erro:empty { display: none; }
+.ck-demo { margin: 18px 0 0; font-size: 0.72rem; color: var(--texto-3); }
+
+.ck-rodape {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 26px 0 34px;
+  border-top: 1px solid var(--linha);
+  font-size: 0.76rem; color: var(--texto-3);
+}
+.ck-rodape p { margin: 0; }
+.ck-rodape a { text-decoration: none; }
+.ck-rodape a:hover { color: var(--texto); }
+
+/* ─────────── Responsivo ─────────── */
+@media (max-width: 1020px) {
+  .ck-topo__inner { gap: 14px; }
+  .ck-etapas li + li::before { width: 14px; margin: 0 10px; }
+  .ck-etapa__nome { font-size: 0.62rem; letter-spacing: 0.16em; }
+  .ck-grade { grid-template-columns: 1fr; gap: 18px; padding-top: 20px; }
+  .ck-resumo { position: static; order: -1; }
+  .ck-resumo-toggle {
+    order: -2;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-sm);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--texto);
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .ck-resumo-toggle > span { display: flex; align-items: center; gap: 8px; color: var(--texto-2); }
+  .ck-resumo-toggle strong { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+  .ck-resumo-toggle .ck-seta { transition: transform 0.3s var(--ease); }
+  .ck-resumo-toggle[aria-expanded="true"] .ck-seta { transform: rotate(180deg); }
+  .ck-resumo:not(.aberto) { display: none; }
+}
+
+/* Telas estreitas: mostra só o nome da etapa atual */
+@media (max-width: 860px) {
+  .ck-etapas li:not(.atual) { display: none; }
+  .ck-etapas li::before { display: none; }
+}
+
+@media (max-width: 560px) {
+  .ck-topo__inner { grid-template-columns: auto 1fr auto; height: 64px; }
+  .ck-etapas { justify-content: center; }
+  .ck-etapa__nome { font-size: 0.62rem; letter-spacing: 0.18em; }
+  .ck-feita { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 16px; }
+  .ck-feita__rotulo { grid-column: 1 / -1; }
+  .ck-bloco { padding: 22px 16px 24px; }
+  .ck-campos { grid-template-columns: 1fr; }
+  .ck-campo--link { display: none; }
+  .ck-resumo { padding: 20px 16px; }
+  .ck-metodo { font-size: 0.8rem; gap: 6px; }
+  .ck-metodo .lucide { display: none; }
+  .ck-seguro span { display: none; }
+  .ck-logo { width: 100px; }
+  .ck-pix__codigo { grid-template-columns: 1fr; }
+  .ck-rodape { flex-direction: column; text-align: center; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Celular (até 768 px): tira os efeitos que travam a rolagem. Nada aqui vale para o computador. */
+@media (max-width: 768px) {
+  .ck-luz { display: none; }
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .ck-topo { background: rgba(11, 11, 12, 0.97); }
+  body .lg-banner { background: rgba(22, 21, 20, 0.98); }
+  .ck-cartao { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+  .ck-bloco { animation-duration: 0.3s; }
+  .ck-btn--forte:hover { transform: none; box-shadow: none; }
+
+  /* Tela final mais compacta */
+  .ck-sucesso { padding: 20px 0 48px; }
+  .ck-sucesso__caixa { padding: 28px 18px 30px; }
+  .ck-sucesso__icone { width: 60px; height: 60px; margin-bottom: 14px; }
+  .ck-sucesso__icone .lucide { width: 28px; height: 28px; }
+  .ck-sucesso__texto { margin-bottom: 20px; font-size: 0.92rem; }
+
+  /* Pix no celular: copiar vem primeiro (quem paga no próprio celular não consegue escanear a tela);
+     o QR Code fica embaixo, menor, com a opção de ampliar */
+  .ck-so-cel { display: inline; }
+  .ck-so-pc { display: none; }
+  .ck-pix__status { margin-bottom: 16px !important; padding: 11px 14px; font-size: 0.86rem !important; }
+  .ck-pix__pagar { display: flex; flex-direction: column; }
+  .ck-pix__instrucao { order: 1; text-align: center; }
+  .ck-pix__codigo { order: 2; display: flex; flex-direction: column; gap: 10px; }
+  .ck-pix__codigo .ck-btn {
+    order: -1; width: 100%; min-height: 54px;
+    background: var(--texto); border-color: var(--texto); color: var(--bg);
+    font-size: 0.84rem; border-radius: var(--raio-pill);
+  }
+  .ck-pix__codigo .ck-btn.copiado { background: rgba(122, 196, 140, 0.16); border-color: rgba(122, 196, 140, 0.6); color: #c9ecd1; }
+  .ck-pix__codigo code { max-height: 4.6em; overflow: hidden; padding: 10px 12px; font-size: 0.66rem; -webkit-user-select: all; user-select: all; }
+  .ck-pix__validade { order: 3; text-align: center; }
+  .ck-pix__qr-btn { order: 4; width: 100%; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); }
+  .ck-pix__qr { width: 168px; height: 168px; padding: 8px; }
+  .ck-pix__ampliar {
+    padding: 8px 14px; border: 1px solid var(--borda-forte); border-radius: var(--raio-pill);
+    font-size: 0.78rem; color: var(--texto);
+  }
+  .ck-confirmado { padding: 14px 16px; }
+  .ck-sucesso__resumo { padding: 16px; }
+  .ck-sucesso__resumo div { font-size: 0.84rem; }
+}
+
+/* ─────────── Aceite dos termos, ofertas e informações legais ─────────── */
+.ck-check { position: relative; align-items: flex-start; line-height: 1.55; }
+.ck-check__caixa { flex-shrink: 0; margin-top: 1px; }
+.ck-check a { color: var(--ouro); text-underline-offset: 3px; }
+.ck-check__nota { display: block; margin-top: 2px; font-style: normal; font-size: 0.76rem; color: var(--texto-3); }
+.ck-legal { display: grid; gap: 14px; margin: 22px 0 18px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.ck-legal__info { display: flex; gap: 10px; margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--texto-2); }
+.ck-legal__info .lucide { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: var(--ouro); }
+.ck-legal__info strong { color: var(--texto); font-weight: 500; }
+.ck-check--aceite { color: var(--texto); }
+.ck-check--aceite.invalido .ck-check__caixa { border-color: var(--erro); box-shadow: 0 0 0 3px rgba(231, 163, 154, 0.18); }
+.ck-erro--aceite { margin-top: -6px; padding-left: 32px; }
+.ck-rodape { flex-direction: column; align-items: flex-start; gap: 6px; }
+.ck-rodape a { color: var(--texto-2); }
+.ck-rodape a:hover { color: var(--ouro); }
+
+/* Sucesso: acompanhar pedido */
+.ck-sucesso__caixa .ck-btn + .ck-btn { margin-top: 10px; }
+#ck-acompanhar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#ck-acompanhar[hidden], .ck-acompanhar-dica[hidden] { display: none; }
+#ck-acompanhar .lucide { width: 16px; height: 16px; }
+.ck-acompanhar-dica { margin: 12px auto 4px; max-width: 380px; font-size: 0.78rem; line-height: 1.5; color: var(--texto-3); }

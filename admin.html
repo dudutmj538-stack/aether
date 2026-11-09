@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Painel — ÆTHER</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia, serif' font-size='30' fill='%23c9a96e'%3E%C3%86%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fontes.css?v=20261109a">
+  <link rel="stylesheet" href="css/admin.css?v=20261109a">
+</head>
+<body>
+
+  <!-- ═════════════ ENTRAR ═════════════ -->
+  <main class="ad-entrar" id="ad-entrar" hidden>
+    <div class="ad-entrar__caixa">
+      <p class="ad-marca">ÆTHER</p>
+      <p class="ad-entrar__sub">Painel da loja</p>
+      <form id="ad-form-entrar" novalidate>
+        <label class="ad-campo"><span>Usuário</span><input type="text" id="ad-email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+        <label class="ad-campo"><span>Senha</span><input type="password" id="ad-senha" autocomplete="current-password" required></label>
+        <p class="ad-erro" id="ad-entrar-erro" role="alert"></p>
+        <button type="submit" class="ad-btn ad-btn--forte ad-btn--cheio">Entrar</button>
+      </form>
+      <p class="ad-entrar__nota">Acesso restrito à administração da loja.</p>
+    </div>
+  </main>
+
+  <!-- ═════════════ SEM ACESSO ═════════════ -->
+  <main class="ad-entrar" id="ad-sem-acesso" hidden>
+    <div class="ad-entrar__caixa">
+      <p class="ad-marca">ÆTHER</p>
+      <h1 class="ad-entrar__titulo">Sem acesso ao painel</h1>
+      <p class="ad-entrar__nota" id="ad-sem-acesso-texto">Este usuário não está autorizado.</p>
+      <button type="button" class="ad-btn ad-btn--cheio" data-sair><i data-lucide="log-out"></i> Sair e entrar com outro usuário</button>
+      <a class="ad-btn ad-btn--cheio ad-btn--leve" href="index.html"><i data-lucide="store"></i> Voltar para a loja</a>
+    </div>
+  </main>
+
+  <!-- ═════════════ PAINEL ═════════════ -->
+  <div class="ad" id="ad-app" hidden>
+    <aside class="ad-menu" aria-label="Menu do painel">
+      <button type="button" class="ad-menu__topo" data-ir-tela="inicio" aria-label="Ir para o Início do painel">
+        <span class="ad-marca ad-marca--menu">ÆTHER</span>
+        <span class="ad-menu__selo">Painel</span>
+      </button>
+      <nav class="ad-menu__links">
+        <button type="button" class="ad-aba ativa" data-tela="inicio"><i data-lucide="layout-dashboard"></i><span>Início</span></button>
+        <button type="button" class="ad-aba" data-tela="vendas"><i data-lucide="receipt"></i><span>Vendas</span><em class="ad-aba__num" id="ad-num-vendas" hidden></em></button>
+        <button type="button" class="ad-aba" data-tela="estoque"><i data-lucide="boxes"></i><span>Estoque</span></button>
+        <button type="button" class="ad-aba" data-tela="produtos"><i data-lucide="shirt"></i><span>Produtos</span></button>
+        <button type="button" class="ad-aba" data-tela="clientes"><i data-lucide="users"></i><span>Clientes</span></button>
+      </nav>
+      <div class="ad-menu__rodape">
+        <p class="ad-menu__conta" id="ad-conta"></p>
+        <a href="index.html" target="_blank" rel="noopener" class="ad-link"><i data-lucide="external-link"></i> Ver a loja</a>
+        <button type="button" class="ad-link" data-sair><i data-lucide="log-out"></i> Sair</button>
+      </div>
+    </aside>
+
+    <div class="ad-corpo">
+      <header class="ad-topo">
+        <div>
+          <p class="ad-topo__eyebrow" id="ad-topo-data"></p>
+          <h1 class="ad-topo__titulo" id="ad-titulo">Início</h1>
+        </div>
+        <div class="ad-topo__acoes">
+          <span class="ad-sincronia" id="ad-sincronia" title="Última atualização"></span>
+          <button type="button" class="ad-icone" id="ad-atualizar" aria-label="Atualizar dados"><i data-lucide="refresh-cw"></i></button>
+          <button type="button" class="ad-icone ad-so-cel" data-sair aria-label="Sair"><i data-lucide="log-out"></i></button>
+        </div>
+      </header>
+
+      <!-- Início -->
+      <section class="ad-tela" data-tela-conteudo="inicio">
+        <div class="ad-kpis" id="ad-kpis"></div>
+        <div class="ad-grade-2">
+          <div class="ad-cartao">
+            <div class="ad-cartao__topo"><h2>Vendas dos últimos 14 dias</h2><span class="ad-dica" id="ad-grafico-total"></span></div>
+            <div class="ad-grafico" id="ad-grafico"></div>
+          </div>
+          <div class="ad-cartao">
+            <div class="ad-cartao__topo"><h2>Para enviar agora</h2><button type="button" class="ad-link" data-ir-tela="vendas" data-filtro-inicial="enviar">Ver todos <i data-lucide="arrow-right"></i></button></div>
+            <div class="ad-lista-curta" id="ad-para-enviar"></div>
+          </div>
+        </div>
+        <div class="ad-grade-2">
+          <div class="ad-cartao">
+            <div class="ad-cartao__topo"><h2>Últimas vendas</h2><button type="button" class="ad-link" data-ir-tela="vendas">Ver todas <i data-lucide="arrow-right"></i></button></div>
+            <div class="ad-lista-curta" id="ad-ultimas"></div>
+          </div>
+          <div class="ad-cartao">
+            <div class="ad-cartao__topo"><h2>Estoque acabando</h2><button type="button" class="ad-link" data-ir-tela="estoque">Ver estoque <i data-lucide="arrow-right"></i></button></div>
+            <div class="ad-lista-curta" id="ad-estoque-baixo"></div>
+          </div>
+        </div>
+        <div class="ad-cartao">
+          <div class="ad-cartao__topo"><h2>Mais vendidos</h2><span class="ad-dica">pedidos pagos</span></div>
+          <div class="ad-lista-curta" id="ad-mais-vendidos"></div>
+        </div>
+      </section>
+
+      <!-- Vendas -->
+      <section class="ad-tela" data-tela-conteudo="vendas" hidden>
+        <div class="ad-filtros">
+          <button type="button" class="ad-btn ad-btn--forte" id="ad-nova-venda"><i data-lucide="plus"></i> Nova venda</button>
+          <label class="ad-busca"><i data-lucide="search"></i><input type="search" id="ad-busca-vendas" placeholder="Buscar por nº, nome, e-mail, CPF ou celular"></label>
+          <div class="ad-chips" id="ad-filtro-vendas" role="tablist" aria-label="Filtrar vendas"></div>
+        </div>
+        <p class="ad-ajuda" id="ad-dica-vendas" hidden></p>
+        <div class="ad-tabela" id="ad-lista-vendas"></div>
+      </section>
+
+      <!-- Estoque -->
+      <section class="ad-tela" data-tela-conteudo="estoque" hidden>
+        <div class="ad-filtros">
+          <label class="ad-busca"><i data-lucide="search"></i><input type="search" id="ad-busca-estoque" placeholder="Buscar peça, cor ou nº"></label>
+          <select class="ad-select" id="ad-categoria-estoque" aria-label="Categoria"></select>
+          <div class="ad-chips" id="ad-filtro-estoque"></div>
+        </div>
+        <p class="ad-ajuda"><i data-lucide="info"></i> <span>Use <strong>−</strong> e <strong>+</strong> para ajustar, ou toque no número para digitar. Tamanho com <strong>—</strong> vende sem limite; com <strong>0</strong> aparece esgotado na loja.</span></p>
+        <div class="ad-estoque" id="ad-lista-estoque"></div>
+      </section>
+
+      <!-- Produtos -->
+      <section class="ad-tela" data-tela-conteudo="produtos" hidden>
+        <div class="ad-filtros">
+          <button type="button" class="ad-btn ad-btn--forte" id="ad-novo-produto"><i data-lucide="plus"></i> Novo produto</button>
+          <label class="ad-busca"><i data-lucide="search"></i><input type="search" id="ad-busca-produtos" placeholder="Buscar peça, cor ou nº"></label>
+        </div>
+        <div class="ad-cartao" id="ad-produtos-painel-caixa">
+          <div class="ad-cartao__topo"><h2>Cadastrados pelo painel</h2><span class="ad-dica">aparecem na loja na hora</span></div>
+          <div class="ad-produtos" id="ad-lista-produtos"></div>
+        </div>
+        <div class="ad-cartao">
+          <div class="ad-cartao__topo"><h2>Catálogo da loja</h2><span class="ad-dica" id="ad-catalogo-total"></span></div>
+          <div class="ad-produtos ad-produtos--compacto" id="ad-lista-catalogo"></div>
+        </div>
+      </section>
+
+      <!-- Clientes -->
+      <section class="ad-tela" data-tela-conteudo="clientes" hidden>
+        <div class="ad-filtros">
+          <label class="ad-busca"><i data-lucide="search"></i><input type="search" id="ad-busca-clientes" placeholder="Buscar por nome, e-mail, CPF ou celular"></label>
+          <div class="ad-chips" id="ad-filtro-clientes"></div>
+          <button type="button" class="ad-btn" id="ad-exportar-clientes"><i data-lucide="download"></i> Exportar planilha</button>
+        </div>
+        <div class="ad-kpis ad-kpis--3" id="ad-kpis-clientes"></div>
+        <div class="ad-tabela" id="ad-lista-clientes"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═════════════ GAVETA (detalhe do pedido, do cliente, formulário de produto) ═════════════ -->
+  <div class="ad-gaveta" id="ad-gaveta" hidden>
+    <div class="ad-gaveta__fundo" data-fechar-gaveta></div>
+    <section class="ad-gaveta__painel" role="dialog" aria-modal="true" aria-labelledby="ad-gaveta-titulo">
+      <header class="ad-gaveta__topo">
+        <button type="button" class="ad-icone" data-fechar-gaveta aria-label="Fechar"><i data-lucide="arrow-left"></i></button>
+        <h2 id="ad-gaveta-titulo"></h2>
+        <div class="ad-gaveta__acoes" id="ad-gaveta-acoes"></div>
+      </header>
+      <div class="ad-gaveta__corpo" id="ad-gaveta-corpo"></div>
+    </section>
+  </div>
+
+  <!-- ═════════════ CÂMERA (QR Code e código de barras) ═════════════ -->
+  <div class="ad-camera" id="ad-camera" hidden role="dialog" aria-modal="true" aria-label="Câmera">
+    <video id="ad-camera-video" playsinline muted></video>
+    <div class="ad-camera__mira"><span></span></div>
+    <p class="ad-camera__texto" id="ad-camera-texto">Aponte para o QR Code</p>
+    <div class="ad-camera__botoes">
+      <label class="ad-btn"><i data-lucide="image"></i> Usar foto<input type="file" accept="image/*" capture="environment" id="ad-camera-foto" hidden></label>
+      <button type="button" class="ad-btn ad-btn--forte" id="ad-camera-fechar"><i data-lucide="x"></i> Fechar</button>
+    </div>
+  </div>
+
+  <!-- ═════════════ AVISOS ═════════════ -->
+  <div class="ad-toasts" id="ad-toasts" aria-live="polite"></div>
+
+  <!-- ═════════════ ETIQUETA (só aparece na impressão) ═════════════ -->
+  <div class="ad-etiquetas" id="ad-etiquetas"></div>
+
+  <script src="js/vendor/lucide.min.js?v=20261109a"></script>
+  <script src="js/vendor/supabase.js?v=20261109a"></script>
+  <script src="js/config-supabase.js?v=20261109a"></script>
+  <script src="js/catalogo.js?v=20261109a"></script>
+  <script src="js/catalogo-extra.js?v=20261109a"></script>
+  <script src="js/lista-opcoes.js?v=20261109a"></script>
+  <script src="js/admin/nucleo.js?v=20261109a"></script>
+  <script src="js/admin/mapa.js?v=20261109a"></script>
+  <script src="js/admin/camera.js?v=20261109a"></script>
+  <script src="js/admin/vendas.js?v=20261109a"></script>
+  <script src="js/admin/venda-manual.js?v=20261109a"></script>
+  <script src="js/admin/estoque.js?v=20261109a"></script>
+  <script src="js/admin/produtos.js?v=20261109a"></script>
+  <script src="js/admin/clientes.js?v=20261109a"></script>
+  <script src="js/admin/inicio.js?v=20261109a"></script>
+  <script src="js/admin/iniciar.js?v=20261109a"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Configuração local da Vercel (inclui token) e variáveis de ambiente — nunca vão para o GitHub
+.vercel
+.env*
+
+# Ferramentas e arquivos locais
+.claude
+node_modules
+*-teste.html
+teste-*.js
+Thumbs.db
+desktop.ini
+.DS_Store

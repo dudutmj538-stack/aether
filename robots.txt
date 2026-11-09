@@ -1,0 +1,3 @@
+# Site em teste: não indexar (remover quando o site for lançado de verdade)
+User-agent: *
+Disallow: /

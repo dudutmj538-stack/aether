@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar compra — ÆTHER</title>
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M10 32 C14 20 24 17 30 23 C34 13 46 13 49 22 C54 20 57 26 56 32' fill='none' stroke='%23c9a96e' stroke-width='2.5' stroke-opacity='0.8' stroke-linecap='round'/%3E%3Ctext x='32' y='56' text-anchor='middle' font-family='Georgia, Times New Roman, serif' font-size='24' fill='%23f3efe7'%3E%C3%86%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fontes.css?v=20261109a">
+  <link rel="stylesheet" href="css/checkout.css?v=20261109a">
+  <link rel="stylesheet" href="css/legal.css?v=20261109a">
+</head>
+<body>
+  <div class="ck-luz" aria-hidden="true"><span></span><span></span></div>
+
+  <!-- ═════════════ TOPO ═════════════ -->
+  <header class="ck-topo">
+    <div class="ck-container ck-topo__inner">
+      <a href="index.html" class="ck-logo" aria-label="ÆTHER — voltar para a loja">
+        <svg viewBox="0 0 320 90" aria-hidden="true">
+          <path class="ck-logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+          <text class="ck-logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+        </svg>
+      </a>
+
+      <nav aria-label="Etapas da compra">
+        <ol class="ck-etapas" id="ck-etapas">
+          <li class="feita"><a href="index.html" class="ck-etapa"><span class="ck-etapa__nome">Carrinho</span></a></li>
+          <li data-etapa="dados"><button type="button" class="ck-etapa" data-ir="dados"><span class="ck-etapa__nome">Dados e entrega</span></button></li>
+          <li data-etapa="frete"><button type="button" class="ck-etapa" data-ir="frete"><span class="ck-etapa__nome">Frete</span></button></li>
+          <li data-etapa="pagamento"><button type="button" class="ck-etapa" data-ir="pagamento"><span class="ck-etapa__nome">Pagamento</span></button></li>
+          <li data-etapa="confirmacao"><span class="ck-etapa"><span class="ck-etapa__nome">Confirmação</span></span></li>
+        </ol>
+      </nav>
+
+      <p class="ck-seguro"><i data-lucide="undo-2"></i> <span>7 dias para desistir</span></p>
+    </div>
+  </header>
+
+  <!-- ═════════════ CARRINHO VAZIO ═════════════ -->
+  <main class="ck-container ck-vazio" id="ck-vazio" hidden>
+    <div class="ck-cartao ck-vazio__caixa">
+      <i data-lucide="shopping-cart"></i>
+      <h1>Seu carrinho está vazio</h1>
+      <p>Escolha suas peças e volte aqui para finalizar a compra.</p>
+      <a href="index.html#categorias" class="ck-btn ck-btn--forte">Voltar às compras</a>
+    </div>
+  </main>
+
+  <!-- ═════════════ PRECISA ENTRAR NA CONTA ═════════════ -->
+  <main class="ck-container ck-vazio" id="ck-login" hidden>
+    <div class="ck-cartao ck-vazio__caixa">
+      <i data-lucide="user-round"></i>
+      <h1>Entre para finalizar</h1>
+      <p>Para finalizar a compra e acompanhar o seu pedido, entre na sua conta ou crie uma em poucos segundos. Seu carrinho continua salvo.</p>
+      <a href="index.html#finalizar" class="ck-btn ck-btn--forte">Entrar ou criar conta</a>
+    </div>
+  </main>
+
+  <!-- ═════════════ CHECKOUT ═════════════ -->
+  <main class="ck-container ck-grade" id="ck-principal" hidden>
+
+    <!-- Resumo no celular (abre e fecha) -->
+    <button type="button" class="ck-resumo-toggle" id="ck-resumo-toggle" aria-expanded="false" aria-controls="ck-resumo">
+      <span><i data-lucide="shopping-cart"></i> <span id="ck-toggle-texto">Ver resumo</span> <i data-lucide="chevron-down" class="ck-seta"></i></span>
+      <strong data-total>R$ 0,00</strong>
+    </button>
+
+    <div class="ck-fluxo">
+      <a href="index.html" class="ck-voltar"><i data-lucide="arrow-left"></i> Voltar para a loja</a>
+      <h1 class="ck-titulo" id="ck-titulo">Dados e entrega</h1>
+
+      <!-- Etapas já preenchidas (resumidas, com "Alterar") -->
+      <div class="ck-feitas" id="ck-feitas" hidden></div>
+
+      <form class="ck-form" id="ck-form" novalidate>
+
+        <!-- ETAPA 1: DADOS E ENTREGA -->
+        <section class="ck-cartao ck-bloco" data-passo="dados" aria-labelledby="t-dados">
+          <h2 class="ck-bloco__titulo" id="t-dados">Contato</h2>
+          <div class="ck-campos">
+            <div class="ck-campo ck-campo--cheio">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required>
+              <label for="email">E-mail</label>
+              <small class="ck-erro" data-erro="email"></small>
+            </div>
+            <label class="ck-check ck-campo--cheio">
+              <input type="checkbox" name="novidades" id="ck-marketing">
+              <span class="ck-check__caixa"><i data-lucide="check"></i></span>
+              <span>Quero receber novidades e ofertas da ÆTHER por e-mail. <em class="ck-check__nota">Opcional. Você pode descadastrar quando quiser, pelo link em todo e-mail ou na página <a href="privacidade.html#descadastro" target="_blank" rel="noopener">Seus dados</a>.</em></span>
+            </label>
+          </div>
+
+          <div class="ck-divisor"></div>
+
+          <h2 class="ck-bloco__titulo">Endereço de entrega</h2>
+          <div class="ck-campos">
+            <div class="ck-campo">
+              <input id="nome" name="nome" type="text" autocomplete="given-name" placeholder=" " required>
+              <label for="nome">Nome</label>
+              <small class="ck-erro" data-erro="nome"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="sobrenome" name="sobrenome" type="text" autocomplete="family-name" placeholder=" " required>
+              <label for="sobrenome">Sobrenome</label>
+              <small class="ck-erro" data-erro="sobrenome"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder=" " maxlength="14" required>
+              <label for="cpf">CPF</label>
+              <small class="ck-erro" data-erro="cpf"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder=" " maxlength="15" required>
+              <label for="telefone">Celular</label>
+              <small class="ck-erro" data-erro="telefone"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" placeholder=" " maxlength="9" required>
+              <label for="cep">CEP</label>
+              <small class="ck-ajuda" id="cep-status">Preenchemos o endereço para você</small>
+              <small class="ck-erro" data-erro="cep"></small>
+            </div>
+            <div class="ck-campo ck-campo--link">
+              <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei meu CEP</a>
+            </div>
+            <div class="ck-campo ck-campo--cheio">
+              <input id="endereco" name="endereco" type="text" autocomplete="address-line1" placeholder=" " required>
+              <label for="endereco">Endereço</label>
+              <small class="ck-erro" data-erro="endereco"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="numero" name="numero" type="text" inputmode="numeric" placeholder=" " required>
+              <label for="numero">Número</label>
+              <small class="ck-erro" data-erro="numero"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="complemento" name="complemento" type="text" autocomplete="address-line2" placeholder=" ">
+              <label for="complemento">Complemento (opcional)</label>
+            </div>
+            <div class="ck-campo">
+              <input id="bairro" name="bairro" type="text" placeholder=" " required>
+              <label for="bairro">Bairro</label>
+              <small class="ck-erro" data-erro="bairro"></small>
+            </div>
+            <div class="ck-campo">
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder=" " required>
+              <label for="cidade">Cidade</label>
+              <small class="ck-erro" data-erro="cidade"></small>
+            </div>
+            <div class="ck-campo ck-campo--cheio">
+              <select id="estado" name="estado" autocomplete="address-level1" required>
+                <option value="" disabled selected></option>
+              </select>
+              <label for="estado">Estado</label>
+              <i data-lucide="chevron-down" class="ck-select-seta"></i>
+              <small class="ck-erro" data-erro="estado"></small>
+            </div>
+          </div>
+
+          <button type="button" class="ck-btn ck-btn--forte ck-btn--avancar" data-avancar="frete">
+            Continuar para o frete <i data-lucide="arrow-right"></i>
+          </button>
+        </section>
+
+        <!-- ETAPA 2: FRETE -->
+        <section class="ck-cartao ck-bloco" data-passo="frete" aria-labelledby="t-frete" hidden>
+          <h2 class="ck-bloco__titulo" id="t-frete">Escolha como receber</h2>
+          <p class="ck-bloco__sub" id="ck-frete-destino"></p>
+          <div class="ck-opcoes" id="ck-fretes" role="radiogroup" aria-labelledby="t-frete"></div>
+          <button type="button" class="ck-btn ck-btn--forte ck-btn--avancar" data-avancar="pagamento">
+            Continuar para o pagamento <i data-lucide="arrow-right"></i>
+          </button>
+        </section>
+
+        <!-- ETAPA 3: PAGAMENTO -->
+        <section class="ck-cartao ck-bloco" data-passo="pagamento" aria-labelledby="t-pagamento" hidden>
+          <h2 class="ck-bloco__titulo" id="t-pagamento">Forma de pagamento</h2>
+
+          <div class="ck-metodos" role="tablist" aria-label="Forma de pagamento">
+            <button type="button" class="ck-metodo ativo" role="tab" aria-selected="true" data-metodo="cartao">
+              <i data-lucide="credit-card"></i> Cartão de crédito
+            </button>
+            <button type="button" class="ck-metodo" role="tab" aria-selected="false" data-metodo="pix">
+              <i data-lucide="qr-code"></i> Pix <em>10% OFF</em>
+            </button>
+          </div>
+
+          <!-- Cartão -->
+          <div class="ck-painel" data-painel="cartao">
+            <div class="ck-cartao-visual" aria-hidden="true">
+              <div class="ck-cartao-visual__topo">
+                <span class="ck-chip"></span>
+                <span class="ck-bandeira" id="cv-bandeira">ÆTHER</span>
+              </div>
+              <p class="ck-cartao-visual__numero" id="cv-numero">•••• •••• •••• ••••</p>
+              <div class="ck-cartao-visual__base">
+                <span id="cv-nome">NOME NO CARTÃO</span>
+                <span id="cv-validade">MM/AA</span>
+              </div>
+            </div>
+            <div class="ck-campos">
+              <div class="ck-campo ck-campo--cheio">
+                <input id="cartao-numero" name="cartao-numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder=" " maxlength="19">
+                <label for="cartao-numero">Número do cartão</label>
+                <small class="ck-erro" data-erro="cartao-numero"></small>
+              </div>
+              <div class="ck-campo ck-campo--cheio">
+                <input id="cartao-nome" name="cartao-nome" type="text" autocomplete="cc-name" placeholder=" ">
+                <label for="cartao-nome">Nome impresso no cartão</label>
+                <small class="ck-erro" data-erro="cartao-nome"></small>
+              </div>
+              <div class="ck-campo">
+                <input id="cartao-validade" name="cartao-validade" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder=" " maxlength="5">
+                <label for="cartao-validade">Validade (MM/AA)</label>
+                <small class="ck-erro" data-erro="cartao-validade"></small>
+              </div>
+              <div class="ck-campo">
+                <input id="cartao-cvv" name="cartao-cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder=" " maxlength="4">
+                <label for="cartao-cvv">CVV</label>
+                <small class="ck-erro" data-erro="cartao-cvv"></small>
+              </div>
+              <div class="ck-campo ck-campo--cheio">
+                <select id="parcelas" name="parcelas"></select>
+                <label for="parcelas">Parcelas</label>
+                <i data-lucide="chevron-down" class="ck-select-seta"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pix -->
+          <div class="ck-painel" data-painel="pix" hidden>
+            <div class="ck-info">
+              <i data-lucide="zap"></i>
+              <div>
+                <strong>10% de desconto pagando com Pix</strong>
+                <p>O QR Code e o Pix copia e cola aparecem assim que você finalizar o pedido. A confirmação do pagamento é automática.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ck-legal">
+            <p class="ck-legal__info"><i data-lucide="undo-2"></i> <span>Você pode desistir da compra em até <strong>7 dias</strong> após o recebimento, com reembolso integral, inclusive do frete (Código de Defesa do Consumidor, art. 49). O total acima já inclui tudo: não há taxas extras.</span></p>
+            <label class="ck-check ck-check--aceite" id="ck-aceite-rotulo">
+              <input type="checkbox" name="aceite" id="ck-aceite" required aria-describedby="ck-aceite-erro">
+              <span class="ck-check__caixa"><i data-lucide="check"></i></span>
+              <span>Declaro que tenho 18 anos ou mais, que li e aceito os <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="trocas-e-devolucoes.html" target="_blank" rel="noopener">Política de Trocas e Devoluções</a>, e que fui informado da <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <small class="ck-erro ck-erro--aceite" id="ck-aceite-erro" data-erro="ck-aceite"></small>
+          </div>
+
+          <p class="ck-erro ck-pix-erro" id="ck-pix-erro" role="alert"></p>
+          <button type="submit" class="ck-btn ck-btn--forte ck-btn--finalizar" id="ck-finalizar">
+            <i data-lucide="lock"></i> Finalizar pedido · <span data-total>R$ 0,00</span>
+          </button>
+        </section>
+      </form>
+
+      <ul class="ck-selos">
+        <li><i data-lucide="undo-2"></i> 7 dias para desistir</li>
+        <li><i data-lucide="receipt"></i> Total sem taxas extras</li>
+        <li><i data-lucide="credit-card"></i> Pix ou cartão</li>
+      </ul>
+    </div>
+
+    <!-- RESUMO DO PEDIDO -->
+    <aside class="ck-resumo ck-cartao" id="ck-resumo" aria-label="Resumo do pedido">
+      <h2 class="ck-resumo__titulo">Resumo do pedido <span id="ck-qtd"></span></h2>
+      <ul class="ck-itens" id="ck-itens"></ul>
+
+      <div class="ck-cupom">
+        <div class="ck-campo">
+          <input id="cupom" type="text" placeholder=" " autocomplete="off">
+          <label for="cupom">Cupom de desconto</label>
+        </div>
+        <button type="button" class="ck-btn" id="ck-aplicar-cupom">Aplicar</button>
+      </div>
+      <p class="ck-cupom__msg" id="ck-cupom-msg" aria-live="polite"></p>
+
+      <dl class="ck-totais">
+        <div><dt>Subtotal</dt><dd id="ck-subtotal">R$ 0,00</dd></div>
+        <div><dt>Entrega</dt><dd id="ck-frete">—</dd></div>
+        <div class="ck-desconto" id="ck-linha-cupom" hidden><dt>Cupom</dt><dd id="ck-cupom-valor"></dd></div>
+        <div class="ck-desconto" id="ck-linha-pix" hidden><dt>Desconto Pix (10%)</dt><dd id="ck-pix-valor"></dd></div>
+        <div class="ck-totais__total"><dt>Total</dt><dd data-total>R$ 0,00</dd></div>
+      </dl>
+      <p class="ck-parcelamento" id="ck-parcelamento"></p>
+    </aside>
+  </main>
+
+  <!-- ═════════════ PEDIDO CONFIRMADO ═════════════ -->
+  <main class="ck-container ck-sucesso" id="ck-sucesso" hidden>
+    <div class="ck-cartao ck-sucesso__caixa">
+      <div class="ck-sucesso__icone"><i data-lucide="check"></i></div>
+      <p class="ck-sucesso__eyebrow">Pedido <span id="ck-pedido-num"></span></p>
+      <h1>Obrigado, <span id="ck-sucesso-nome"></span>!</h1>
+      <p class="ck-sucesso__texto" id="ck-sucesso-texto"></p>
+
+      <!-- Aparece quando o Pix é pago (a parte do Pix some) -->
+      <div class="ck-confirmado" id="ck-confirmado" role="status" hidden>
+        <i data-lucide="badge-check"></i>
+        <div><strong>Pagamento confirmado</strong><span>Seu pedido está confirmado e já vai para a separação.</span></div>
+      </div>
+
+      <div class="ck-pix" id="ck-pix" hidden>
+        <p class="ck-pix__status" id="ck-pix-status" role="status" aria-live="polite"><span class="ck-pix__pulso" aria-hidden="true"></span> Aguardando o pagamento…</p>
+        <div class="ck-pix__pagar" id="ck-pix-pagar">
+          <button type="button" class="ck-pix__qr-btn" id="ck-pix-ampliar" aria-label="Ampliar o QR Code do Pix" hidden>
+            <img class="ck-pix__qr" id="ck-pix-qr" alt="QR Code do Pix" width="200" height="200">
+            <span class="ck-pix__ampliar"><i data-lucide="maximize-2"></i> Ampliar QR Code</span>
+          </button>
+          <p class="ck-pix__instrucao"><span class="ck-so-pc">Escaneie o QR Code ou copie o código abaixo (Pix copia e cola) e pague no app do seu banco:</span><span class="ck-so-cel">Copie o código e cole no app do seu banco, na opção <strong>Pix copia e cola</strong>.</span></p>
+          <div class="ck-pix__codigo">
+            <code id="ck-pix-codigo"></code>
+            <button type="button" class="ck-btn" id="ck-copiar"><i data-lucide="copy"></i> <span>Copiar</span><span class="ck-so-cel"> código Pix</span></button>
+          </div>
+          <p class="ck-pix__validade" id="ck-pix-validade"></p>
+        </div>
+      </div>
+
+      <!-- QR Code ampliado -->
+      <div class="ck-qr-zoom" id="ck-qr-zoom" role="dialog" aria-modal="true" aria-label="QR Code do Pix ampliado" hidden>
+        <div class="ck-qr-zoom__caixa">
+          <img id="ck-qr-zoom-img" alt="QR Code do Pix ampliado">
+          <p>Aponte a câmera do app do seu banco para o QR Code.</p>
+          <button type="button" class="ck-btn ck-btn--forte" id="ck-qr-fechar"><i data-lucide="x"></i> Fechar</button>
+        </div>
+      </div>
+
+      <div class="ck-sucesso__resumo">
+        <div><span>Entrega em</span><strong id="ck-sucesso-endereco"></strong></div>
+        <div><span>Prazo</span><strong id="ck-sucesso-prazo"></strong></div>
+        <div><span>Pagamento</span><strong id="ck-sucesso-pagamento"></strong></div>
+        <div><span>Total</span><strong id="ck-sucesso-total"></strong></div>
+      </div>
+
+      <a href="index.html#minhas-compras" class="ck-btn ck-btn--forte" id="ck-acompanhar" hidden><i data-lucide="package-search"></i> Acompanhar meu pedido</a>
+      <p class="ck-acompanhar-dica" id="ck-acompanhar-dica" hidden>Este pedido ficou salvo só neste aparelho. Entre ou crie uma conta para acompanhar seus pedidos em qualquer lugar.</p>
+      <a href="index.html" class="ck-btn">Voltar para a loja</a>
+      <p class="ck-demo">Loja de demonstração: nenhum pagamento é processado e nenhum dado é enviado.</p>
+    </div>
+  </main>
+
+  <footer class="ck-rodape ck-container">
+    <p><span data-empresa="razaoSocial"></span> · CNPJ <span data-empresa="cnpj"></span> · <span data-empresa="endereco"></span></p>
+    <p><a href="#" data-empresa-link="email"><span data-empresa="email"></span></a> · <span data-empresa="telefone"></span></p>
+    <p><a href="termos-de-uso.html">Termos de uso</a> · <a href="trocas-e-devolucoes.html">Trocas e devoluções</a> · <a href="politica-de-privacidade.html">Política de privacidade</a> · <a href="privacidade.html">Seus dados</a> · <a href="#" data-abrir-cookies>Preferências de cookies</a></p>
+  </footer>
+
+  <script src="js/legal.js?v=20261109a"></script>
+  <script src="js/lista-opcoes.js?v=20261109a"></script>
+  <script src="js/vendor/lucide.min.js?v=20261109a"></script>
+  <script src="js/vendor/supabase.js?v=20261109a"></script>
+  <script src="js/config-supabase.js?v=20261109a"></script>
+  <script src="js/checkout.js?v=20261109a"></script>
+</body>
+</html>

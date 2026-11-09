@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ÆTHER — Alfaiataria Masculina de Luxo | Elegância que se veste.</title>
+  <meta name="description" content="ÆTHER — alfaiataria masculina premium. Ternos, blazers, camisas sociais, sapatos e acessórios de luxo. Elegância que se veste.">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <!-- Favicon: arco dourado + Æ serifado em SVG data URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M10 32 C14 20 24 17 30 23 C34 13 46 13 49 22 C54 20 57 26 56 32' fill='none' stroke='%23c9a96e' stroke-width='2.5' stroke-opacity='0.8' stroke-linecap='round'/%3E%3Ctext x='32' y='56' text-anchor='middle' font-family='Georgia, Times New Roman, serif' font-size='24' fill='%23f3efe7'%3E%C3%86%3C/text%3E%3C/svg%3E">
+
+  <!-- Fontes -->
+  <link rel="stylesheet" href="css/fontes.css?v=20261109a">
+
+  <!-- Primeira imagem do hero com prioridade -->
+  <link rel="preload" as="image" href="img/hero-alfaiataria.jpg" fetchpriority="high" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="img/cel/hero-alfaiataria.jpg" fetchpriority="high" media="(max-width: 768px)">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css?v=20261109a">
+  <link rel="stylesheet" href="css/legal.css?v=20261109a">
+  <link rel="stylesheet" href="css/conta.css?v=20261109a">
+  <link rel="stylesheet" href="css/pedidos.css?v=20261109a">
+  <link rel="stylesheet" href="css/celular.css?v=20261109a">
+</head>
+<body class="carregando">
+
+  <!-- ═════════════ PRELOADER ═════════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg class="logo logo--preloader" viewBox="0 0 320 90" role="img" aria-label="ÆTHER">
+      <path class="logo__arco" pathLength="1" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+      <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+    </svg>
+  </div>
+
+  <!-- Blobs de luz quente desfocada no fundo -->
+  <div class="blobs" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+  </div>
+
+  <!-- ═════════════ HEADER ═════════════ -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#inicio" class="header__logo" aria-label="ÆTHER — página inicial">
+        <svg class="logo" viewBox="0 0 320 90" aria-hidden="true">
+          <path class="logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+          <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+        </svg>
+      </a>
+
+      <nav class="nav" aria-label="Menu principal">
+        <ul class="nav__lista">
+          <li><a href="#inicio" class="nav__link">Início</a></li>
+          <li>
+            <button type="button" class="nav__link nav__link--menu" id="btn-categorias" aria-expanded="false" aria-controls="mega">
+              Categorias <i data-lucide="chevron-down"></i>
+            </button>
+          </li>
+          <li><a href="#" class="nav__link" data-lista="promocoes">Promoções</a></li>
+          <li><a href="#" class="nav__link" data-lista="nova-colecao">Nova Coleção</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acoes">
+        <button class="icone-btn" id="btn-busca" type="button" aria-label="Buscar produtos">
+          <i data-lucide="search"></i>
+        </button>
+        <button class="icone-btn" id="btn-favoritos" type="button" aria-label="Abrir favoritos">
+          <i data-lucide="heart"></i>
+          <span class="contador-icone" id="contador-fav" aria-hidden="true">0</span>
+        </button>
+        <button class="icone-btn icone-btn--conta" id="btn-conta" type="button" aria-label="Minha conta">
+          <i data-lucide="user"></i>
+        </button>
+        <button class="icone-btn" id="btn-sacola" type="button" aria-label="Abrir carrinho">
+          <i data-lucide="shopping-cart"></i>
+          <span class="contador-icone" id="contador-sacola" aria-hidden="true">0</span>
+        </button>
+        <button class="icone-btn hamburguer" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Painel de Categorias (abre pelo menu "Categorias") -->
+    <div class="mega" id="mega" aria-label="Categorias" hidden>
+      <div class="mega__inner container">
+        <div class="mega__colunas" id="mega-colunas">
+          <!-- Colunas geradas via JS -->
+        </div>
+        <a href="#" class="mega__destaque" data-lista="nova-colecao">
+          <img src="img/hero-verao.jpg" alt="Homem com roupa em tons terrosos diante de um céu ao entardecer" loading="lazy" width="1920" height="880">
+          <span class="mega__destaque-texto">
+            <span class="eyebrow">Acabou de chegar</span>
+            <strong>Nova Coleção</strong>
+            <span class="mega__destaque-link">Ver peças <i data-lucide="arrow-right"></i></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile (painel de vidro em tela cheia) -->
+  <div class="menu-mobile" id="menu-mobile" aria-hidden="true" inert>
+    <div class="menu-mobile__topo container">
+      <svg class="logo" viewBox="0 0 320 90" aria-hidden="true">
+        <path class="logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+        <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+      </svg>
+      <button class="icone-btn glass" id="btn-fechar-menu" type="button" aria-label="Fechar menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="menu-mobile__nav container" aria-label="Menu mobile">
+      <a href="#inicio" class="menu-mobile__link" style="--i:0">Início</a>
+      <button type="button" class="menu-mobile__link menu-mobile__abrir" id="btn-categorias-mobile" style="--i:1" aria-expanded="false" aria-controls="menu-mobile-categorias">
+        Categorias <i data-lucide="chevron-down"></i>
+      </button>
+      <div class="menu-mobile__sub" id="menu-mobile-categorias" hidden>
+        <!-- Categorias geradas via JS -->
+      </div>
+      <a href="#" class="menu-mobile__link" style="--i:2" data-lista="promocoes">Promoções</a>
+      <a href="#" class="menu-mobile__link" data-lista="nova-colecao" style="--i:3">Nova Coleção</a>
+      <a href="#contato" class="menu-mobile__link" style="--i:4">Contato</a>
+      <a href="#" class="menu-mobile__link" style="--i:5" data-abrir-conta>Minha conta</a>
+    </nav>
+    <p class="menu-mobile__slogan container">Elegância que se veste.</p>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ═════════════ HERO: SLIDESHOW DE IMAGENS ═════════════ -->
+    <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da coleção">
+      <div class="hero__slides" id="hero-slides">
+        <figure class="slide ativo" data-titulo="Presença que impõe respeito" data-sub="Terno, camisa e gravata em perfeita harmonia." data-lado="esquerda">
+          <picture><source media="(max-width: 768px)" srcset="img/cel/hero-alfaiataria.jpg"><img src="img/hero-alfaiataria.jpg" alt="Homem de terno, camisa social branca e gravata diante de uma parede de madeira" fetchpriority="high" decoding="async" width="1920" height="880" style="object-position: 62% center"></picture>
+        </figure>
+        <figure class="slide" data-titulo="A arte da alfaiataria" data-sub="Ternos de corte preciso para homens que deixam presença." data-lado="esquerda">
+          <picture><source media="(max-width: 768px)" data-srcset="img/cel/hero-estudio.jpg"><img data-src="img/hero-estudio.jpg" alt="Homem de terno preto, gravata de seda e sapato oxford em estúdio escuro" decoding="async" width="2048" height="1152" style="object-position: 58% center"></picture>
+        </figure>
+        <figure class="slide" data-titulo="Leveza ao entardecer" data-sub="Tons terrosos e tecidos leves para os dias quentes." data-lado="esquerda">
+          <picture><source media="(max-width: 768px)" data-srcset="img/cel/hero-verao.jpg"><img data-src="img/hero-verao.jpg" alt="Homem de camisa e calça marrom com suéter nos ombros diante de um céu rosado ao entardecer" decoding="async" width="1920" height="880" style="object-position: 60% center"></picture>
+        </figure>
+        <figure class="slide" data-titulo="Noites de gala" data-sub="Ternos escuros e acessórios para as noites especiais." data-lado="direita">
+          <picture><source media="(max-width: 768px)" data-srcset="img/cel/hero-gala.jpg"><img data-src="img/hero-gala.jpg" alt="Homem de smoking preto com gravata-borboleta à noite, com as luzes da cidade ao fundo" decoding="async" style="object-position: 50% 45%"></picture>
+        </figure>
+        <figure class="slide" data-titulo="Elegância para o frio" data-sub="Sobretudos e paletós para os dias de inverno." data-lado="esquerda">
+          <picture><source media="(max-width: 768px)" data-srcset="img/cel/hero-inverno.jpg"><img data-src="img/hero-inverno.jpg" alt="Paletó de lã escuro em um manequim sob luz quente" decoding="async" width="2520" height="880" style="object-position: 50% center"></picture>
+        </figure>
+      </div>
+      <div class="hero__gradiente" aria-hidden="true"></div>
+
+      <div class="hero__conteudo container" id="hero-conteudo">
+        <div class="hero__texto" id="hero-texto">
+          <p class="eyebrow hero__eyebrow">Coleção Alfaiataria 2026</p>
+          <h1 class="hero__titulo" id="hero-titulo">Presença que impõe respeito</h1>
+          <p class="hero__sub" id="hero-sub">Terno, camisa e gravata em perfeita harmonia.</p>
+        </div>
+        <div class="hero__botoes">
+          <a href="#" class="btn btn--forte glass glass--interativo" data-lista="selecao">
+            Comprar agora <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="#" class="btn glass glass--interativo" data-lista="nova-colecao">Ver coleção</a>
+        </div>
+      </div>
+
+      <div class="hero__rodape container">
+        <div></div>
+        <div class="hero__setas">
+          <button class="seta seta--hero glass glass--interativo" type="button" id="hero-anterior" aria-label="Slide anterior">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="seta seta--hero glass glass--interativo" type="button" id="hero-proximo" aria-label="Próximo slide">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <a href="#look" class="hero__scroll" aria-label="Rolar para baixo">
+        <span class="mouse"><span class="mouse__ponto"></span></span>
+      </a>
+    </section>
+
+    <!-- ═════════════ MONTE SEU TRAJE ═════════════ -->
+    <section class="look" id="look" aria-labelledby="titulo-look">
+      <picture><source media="(max-width: 768px)" srcset="img/cel/look-campo.jpg"><img class="look__img" src="img/look-campo.jpg" alt="Homem de terno de linho bege, camisa azul-clara e mocassim caminhando em um campo dourado ao pôr do sol" loading="lazy" width="2688" height="1472"></picture>
+      <div class="look__gradiente" aria-hidden="true"></div>
+      <div class="container look__conteudo">
+        <div class="look__banner reveal">
+          <div class="look__card glass">
+            <p class="eyebrow">Do terno ao sapato</p>
+            <h2 class="titulo titulo--medio" id="titulo-look">Monte seu traje</h2>
+            <p class="look__texto">Terno, camisa, gravata e sapato para montar o traje completo.</p>
+            <a href="#" class="btn btn--forte glass glass--interativo" data-lista="Ternos">Ver trajes <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <footer class="footer" id="contato">
+    <div class="container">
+      <div class="footer__topo">
+        <div class="footer__marca">
+          <svg class="logo logo--footer" viewBox="0 0 320 90" role="img" aria-label="ÆTHER">
+            <path class="logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+            <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+          </svg>
+          <p class="footer__slogan">Elegância que se veste.</p>
+          <p class="footer__desc">Alfaiataria masculina. Ternos, camisas, calçados e acessórios para homens que deixam presença.</p>
+          <div class="footer__sociais">
+            <a href="#" class="icone-btn glass glass--interativo" aria-label="Instagram da ÆTHER"><i data-lucide="instagram"></i></a>
+            <a href="#" class="icone-btn glass glass--interativo" aria-label="YouTube da ÆTHER"><i data-lucide="youtube"></i></a>
+            <a href="#" class="icone-btn glass glass--interativo" aria-label="Facebook da ÆTHER"><i data-lucide="facebook"></i></a>
+            <a href="#" class="icone-btn glass glass--interativo" aria-label="Enviar e-mail para a ÆTHER"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+
+        <div class="footer__coluna">
+          <h3>Atendimento</h3>
+          <ul>
+            <li><a href="#" data-empresa-link="email"><span data-empresa="email">E-mail</span></a></li>
+            <li><a href="#" data-empresa-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><span data-empresa="telefone"></span></li>
+            <li><span data-empresa="horario"></span></li>
+          </ul>
+        </div>
+        <div class="footer__coluna">
+          <h3>Ajuda e privacidade</h3>
+          <ul>
+            <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
+            <li><a href="termos-de-uso.html">Termos de uso</a></li>
+            <li><a href="politica-de-privacidade.html">Política de privacidade</a></li>
+            <li><a href="privacidade.html">Seus dados e privacidade</a></li>
+            <li><a href="#" data-abrir-cookies>Preferências de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer__coluna">
+          <h3>Categorias</h3>
+          <ul>
+            <li><a href="#" data-lista="Ternos">Ternos</a></li>
+            <li><a href="#" data-lista="Camisas Sociais">Camisas Sociais</a></li>
+            <li><a href="#" data-lista="Sapatos Sociais">Sapatos Sociais</a></li>
+            <li><a href="#" data-lista="Gravatas">Gravatas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__pagamentos">
+        <span class="footer__rotulo">Formas de pagamento</span>
+        <ul class="pagamentos">
+          <li class="chip glass">Pix</li>
+          <li class="chip glass">Visa</li>
+          <li class="chip glass">Mastercard</li>
+          <li class="chip glass">Elo</li>
+          <li class="chip glass">Amex</li>
+        </ul>
+      </div>
+
+      <div class="footer__base">
+        <p>© <span id="ano">2026</span> <span data-empresa="razaoSocial"></span> · CNPJ <span data-empresa="cnpj"></span></p>
+        <p><span data-empresa="endereco"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═════════════ WHATSAPP FLUTUANTE ═════════════ -->
+  <a href="https://wa.me/5500000000000" data-empresa-link="whatsapp" class="whatsapp glass glass--interativo" target="_blank" rel="noopener" aria-label="Falar com a ÆTHER no WhatsApp">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <!-- Fundo escuro dos painéis -->
+  <div class="fundo-painel" id="fundo-painel" aria-hidden="true"></div>
+
+  <!-- ═════════════ CARRINHO LATERAL ═════════════ -->
+  <aside class="painel glass" id="sacola" aria-label="Carrinho de compras" aria-hidden="true" inert>
+    <div class="painel__topo">
+      <h2 class="painel__titulo">Carrinho <span id="sacola-qtd-titulo">(0)</span></h2>
+      <button class="icone-btn glass glass--interativo js-fechar-painel" type="button" aria-label="Fechar carrinho"><i data-lucide="x"></i></button>
+    </div>
+    <div class="frete">
+      <p class="frete__texto" id="frete-texto">Faltam R$ 399,00 para frete grátis</p>
+      <div class="frete__barra"><span id="frete-progresso"></span></div>
+    </div>
+    <div class="painel__lista" id="sacola-lista"></div>
+    <div class="painel__rodape">
+      <div class="painel__linha"><span>Subtotal</span><strong id="sacola-subtotal">R$ 0,00</strong></div>
+      <p class="painel__nota">Até 10x sem juros (parcela mínima de R$ 30) ou 10% OFF no Pix. Frete calculado no checkout, antes do pagamento.</p>
+      <button class="btn btn--cheio glass glass--interativo painel__continuar" type="button" id="btn-continuar">Continuar comprando</button>
+      <button class="btn btn--forte btn--cheio glass glass--interativo" type="button" id="btn-finalizar">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- ═════════════ FAVORITOS LATERAL ═════════════ -->
+  <aside class="painel glass" id="painel-favoritos" aria-label="Seus favoritos" aria-hidden="true" inert>
+    <div class="painel__topo">
+      <h2 class="painel__titulo">Favoritos</h2>
+      <button class="icone-btn glass glass--interativo js-fechar-painel" type="button" aria-label="Fechar favoritos"><i data-lucide="x"></i></button>
+    </div>
+    <div class="painel__lista" id="favoritos-lista"></div>
+  </aside>
+
+  <!-- ═════════════ BUSCA EM OVERLAY ═════════════ -->
+  <div class="busca" id="busca" role="dialog" aria-modal="true" aria-label="Buscar produtos" aria-hidden="true" inert>
+    <div class="busca__inner container">
+      <div class="busca__topo">
+        <div class="campo campo--busca glass">
+          <i data-lucide="search"></i>
+          <label for="busca-input" class="sr-only">Buscar produtos</label>
+          <input type="search" id="busca-input" placeholder="Terno, camisa, gravata, casamento..." autocomplete="off">
+        </div>
+        <button class="icone-btn glass glass--interativo" type="button" id="btn-fechar-busca" aria-label="Fechar busca"><i data-lucide="x"></i></button>
+      </div>
+      <p class="busca__info" id="busca-info" aria-live="polite"></p>
+      <div class="busca__resultados" id="busca-resultados"></div>
+    </div>
+  </div>
+
+  <!-- ═════════════ PÁGINA DA CATEGORIA (lista de peças) ═════════════ -->
+  <div class="lista" id="lista" role="dialog" aria-modal="true" aria-labelledby="lista-titulo" aria-hidden="true" inert>
+    <div class="pdp__topo">
+      <div class="pdp__topo-inner container">
+        <button class="pdp__voltar" type="button" data-lista-fechar aria-label="Voltar para a página inicial">
+          <i data-lucide="arrow-left"></i><span>Voltar</span>
+        </button>
+        <button class="pdp__logo" type="button" data-lista-fechar aria-label="ÆTHER — voltar à página inicial">
+          <svg class="logo" viewBox="0 0 320 90" aria-hidden="true">
+            <path class="logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+            <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+          </svg>
+        </button>
+        <div class="pdp__topo-acoes">
+          <button class="icone-btn" type="button" data-lista-busca aria-label="Buscar produtos">
+            <i data-lucide="search"></i>
+          </button>
+          <button class="icone-btn" type="button" data-lista-sacola aria-label="Abrir carrinho">
+            <i data-lucide="shopping-cart"></i>
+            <span class="contador-icone" id="contador-sacola-lista" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lista__inner container">
+      <nav class="lista__trilha" aria-label="Você está em">
+        <button type="button" data-lista-fechar>Início</button>
+        <span aria-hidden="true">/</span>
+        <span id="lista-grupo"></span>
+      </nav>
+      <div class="lista__cabecalho">
+        <h1 class="titulo" id="lista-titulo"></h1>
+        <p class="lista__info" id="lista-info"></p>
+      </div>
+      <div class="lista__irmas" id="lista-irmas" role="group" aria-label="Outras categorias"></div>
+      <div class="grid-produtos lista__grid" id="lista-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═════════════ PÁGINA DO PRODUTO ═════════════ -->
+  <div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-labelledby="pdp-titulo" aria-hidden="true" inert>
+    <div class="pdp__topo">
+      <div class="pdp__topo-inner container">
+        <button class="pdp__voltar" type="button" data-pdp-fechar aria-label="Voltar para a loja">
+          <i data-lucide="arrow-left"></i><span>Voltar</span>
+        </button>
+        <button class="pdp__logo" type="button" data-pdp-fechar aria-label="ÆTHER — voltar à página inicial">
+          <svg class="logo" viewBox="0 0 320 90" aria-hidden="true">
+            <path class="logo__arco" d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50" />
+            <text class="logo__texto" x="166" y="82" text-anchor="middle">ÆTHER</text>
+          </svg>
+        </button>
+        <div class="pdp__topo-acoes">
+          <button class="icone-btn" type="button" data-pdp-sacola aria-label="Abrir carrinho">
+            <i data-lucide="shopping-cart"></i>
+            <span class="contador-icone" id="contador-sacola-pdp" aria-hidden="true">0</span>
+          </button>
+          <button class="icone-btn glass glass--interativo" type="button" data-pdp-fechar aria-label="Fechar produto">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pdp__inner container" id="pdp-conteudo"></div>
+    <div class="pdp__barra glass" id="pdp-barra"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Scripts -->
+  <script src="js/legal.js?v=20261109a"></script>
+  <script src="js/lista-opcoes.js?v=20261109a"></script>
+  <script src="js/vendor/lucide.min.js?v=20261109a"></script>
+  <script src="js/catalogo.js?v=20261109a"></script>
+  <script src="js/catalogo-extra.js?v=20261109a"></script>
+  <script src="js/config-supabase.js?v=20261109a"></script>
+  <script src="js/produtos-db.js?v=20261109a"></script>
+  <script src="js/script.js?v=20261109a"></script>
+  <script src="js/vendor/supabase.js?v=20261109a"></script>
+  <script src="js/conta.js?v=20261109a"></script>
+  <script src="js/pedidos.js?v=20261109a"></script>
+  <script src="js/sincronizar.js?v=20261109a"></script>
+  <script src="js/estoque.js?v=20261109a"></script>
+</body>
+</html>

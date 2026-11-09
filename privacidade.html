@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Seus dados e privacidade — ÆTHER</title>
+  <meta name="description" content="Peça acesso, correção ou exclusão dos seus dados, descadastre-se dos e-mails de ofertas e gerencie cookies na ÆTHER.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M10 32 C14 20 24 17 30 23 C34 13 46 13 49 22 C54 20 57 26 56 32' fill='none' stroke='%23c9a96e' stroke-width='2.5' stroke-opacity='0.8' stroke-linecap='round'/%3E%3Ctext x='32' y='56' text-anchor='middle' font-family='Georgia, Times New Roman, serif' font-size='24' fill='%23f3efe7'%3E%C3%86%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fontes.css?v=20261109a">
+  <link rel="stylesheet" href="css/legal.css?v=20261109a">
+</head>
+<body class="lg-pagina">
+  <header class="lg-topo">
+    <div class="lg-topo__inner">
+      <a href="index.html" class="lg-logo" aria-label="ÆTHER — página inicial">
+        <svg viewBox="0 0 320 90" aria-hidden="true"><path d="M40 50 C 50 32, 74 26, 94 36 C 106 14, 146 8, 164 28 C 180 12, 214 12, 226 32 C 246 24, 272 32, 280 50"/><text x="166" y="82" text-anchor="middle">ÆTHER</text></svg>
+      </a>
+      <a href="index.html" class="lg-voltar">← Voltar para a loja</a>
+    </div>
+  </header>
+
+  <main class="lg-conteudo">
+    <p class="lg-eyebrow">LGPD · Seus direitos</p>
+    <h1>Seus dados e privacidade</h1>
+    <p class="lg-versao">Tudo o que você precisa para controlar os seus dados, num só lugar. Saiba mais na <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+
+    <section class="lg-caixa" id="pedido" aria-labelledby="t-pedido">
+      <h2 id="t-pedido">Fazer um pedido sobre seus dados</h2>
+      <p>Peça acesso, correção, exclusão, portabilidade ou informações sobre os seus dados. É gratuito. Respondemos o acesso em formato simplificado de imediato ou, de forma completa, em até 15 dias.</p>
+      <form class="lg-form" id="form-direitos" novalidate>
+        <label>O que você quer?
+          <select name="tipo" required>
+            <option value="">Escolha uma opção</option>
+            <option>Confirmar se vocês têm dados meus e acessar esses dados</option>
+            <option>Corrigir dados</option>
+            <option>Excluir meus dados</option>
+            <option>Receber meus dados (portabilidade)</option>
+            <option>Saber com quem meus dados foram compartilhados</option>
+            <option>Retirar um consentimento</option>
+            <option>Me opor a um tratamento</option>
+            <option>Outro pedido ou dúvida</option>
+          </select>
+        </label>
+        <div class="lg-form__linha">
+          <label>Nome completo
+            <input type="text" name="nome" autocomplete="name" required>
+          </label>
+          <label>E-mail
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+        <label>Detalhes (opcional)
+          <textarea name="detalhes" maxlength="800" placeholder="Ex.: número do pedido ou o dado que precisa ser corrigido"></textarea>
+        </label>
+        <p class="lg-erro" data-erro aria-live="polite"></p>
+        <button type="submit" class="lg-btn lg-btn--ouro">Enviar pedido</button>
+      </form>
+      <div class="lg-ok" data-ok hidden></div>
+    </section>
+
+    <section class="lg-caixa" id="descadastro" aria-labelledby="t-descadastro">
+      <h2 id="t-descadastro">Descadastrar dos e-mails de ofertas</h2>
+      <p>Informe o e-mail que você não quer mais que receba ofertas. Os e-mails sobre pedidos já feitos continuam sendo enviados. Você também pode usar o link “descadastrar” que existe em todo e-mail de ofertas.</p>
+      <form class="lg-form" id="form-descadastro" novalidate>
+        <label>E-mail
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <p class="lg-erro" data-erro aria-live="polite"></p>
+        <button type="submit" class="lg-btn lg-btn--ouro">Descadastrar</button>
+      </form>
+      <div class="lg-ok" data-ok hidden></div>
+    </section>
+
+    <section class="lg-caixa" id="cookies" aria-labelledby="t-cookies">
+      <h2 id="t-cookies">Cookies</h2>
+      <p id="estado-cookies">Você ainda não fez uma escolha sobre cookies.</p>
+      <div class="lg-acoes">
+        <button type="button" class="lg-btn" data-abrir-cookies>Mudar minha escolha</button>
+      </div>
+    </section>
+
+    <section class="lg-caixa" id="navegador" aria-labelledby="t-navegador">
+      <h2 id="t-navegador">Dados guardados neste navegador</h2>
+      <p>O carrinho, os favoritos, as suas escolhas de privacidade e os registros de aceite ficam guardados neste navegador. Você pode ver os registros ou apagar tudo.</p>
+      <div class="lg-acoes">
+        <button type="button" class="lg-btn" id="ver-registros" aria-expanded="false" aria-controls="registros">Ver registros</button>
+        <button type="button" class="lg-btn" id="apagar-navegador">Apagar dados deste navegador</button>
+      </div>
+      <pre class="lg-registros" id="registros" hidden></pre>
+      <p class="lg-ok" id="apagado" hidden>Pronto. Os dados deste navegador foram apagados.</p>
+    </section>
+
+    <section class="lg-caixa" id="contato" aria-labelledby="t-contato">
+      <h2 id="t-contato">Encarregado de dados e contato</h2>
+      <p>Encarregado: <strong><span data-empresa="encarregado"></span></strong><br>
+        E-mail: <a data-empresa-link="emailPrivacidade" href="#"><span data-empresa="emailPrivacidade"></span></a><br>
+        <span data-empresa="razaoSocial"></span> · CNPJ <span data-empresa="cnpj"></span><br>
+        <span data-empresa="endereco"></span></p>
+      <p>Se não ficar satisfeito com a nossa resposta, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em gov.br/anpd.</p>
+    </section>
+  </main>
+
+  <footer class="lg-rodape">
+    <div class="lg-rodape__inner">
+      <nav aria-label="Documentos">
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="trocas-e-devolucoes.html">Trocas e Devoluções</a>
+        <a href="privacidade.html">Seus dados e privacidade</a>
+        <a href="#" data-abrir-cookies>Preferências de cookies</a>
+      </nav>
+      <p><span data-empresa="razaoSocial"></span> · CNPJ <span data-empresa="cnpj"></span></p>
+      <p><span data-empresa="endereco"></span></p>
+      <p><a data-empresa-link="email" href="#"><span data-empresa="email"></span></a> · <span data-empresa="telefone"></span> · <span data-empresa="horario"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/legal.js?v=20261109a"></script>
+  <script src="js/lista-opcoes.js?v=20261109a"></script>
+  <script src="js/solicitacoes.js?v=20261109a"></script>
+</body>
+</html>
