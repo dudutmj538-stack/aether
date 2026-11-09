@@ -726,7 +726,15 @@
     const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     return `${Number(d)} de ${meses[Number(m) - 1]} de ${a}`;
   };
-  const primeiroNome = () => String((perfil && perfil.nome) || '').trim().split(/\s+/)[0] || '';
+  /**
+   * Primeiro nome de QUEM está logado: o do cadastro (perfil desta conta) e, se ainda não
+   * preencheu, o nome que veio da conta Google. Nunca usa dados de outra pessoa.
+   */
+  const primeiroNome = () => {
+    const meta = (sessao && sessao.user && sessao.user.user_metadata) || {};
+    const nome = (perfil && perfil.nome) || meta.given_name || meta.full_name || meta.name || '';
+    return String(nome).trim().split(/\s+/)[0] || '';
+  };
 
   function preencherConta() {
     if (!sessao) return;
